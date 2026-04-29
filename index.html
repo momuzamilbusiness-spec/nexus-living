@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS LIVING | Futuristic Furniture</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04040f;--bg2:#07071c;--c:#00ffea;--p:#9333ea;--g:#f59e0b;
+  --t:#eeeeff;--t2:#7a85a3;--gl:rgba(8,8,28,.75);--bd:rgba(0,255,234,.12);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--t);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;cursor:none;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--c);}
+
+/* CURSOR */
+#cd{position:fixed;width:9px;height:9px;background:var(--c);border-radius:50%;pointer-events:none;z-index:9999;
+    transform:translate(-50%,-50%);box-shadow:0 0 12px var(--c),0 0 28px var(--c);transition:transform .08s;}
+#cr{position:fixed;width:38px;height:38px;border:1.5px solid rgba(0,255,234,.5);border-radius:50%;
+    pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .22s,height .22s,border-color .22s,opacity .22s;}
+body:has(a:hover) #cd,body:has(button:hover) #cd{transform:translate(-50%,-50%) scale(2.2);}
+body:has(a:hover) #cr,body:has(button:hover) #cr{width:62px;height:62px;border-color:var(--c);}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:999;padding:16px 56px;
+    display:flex;align-items:center;justify-content:space-between;
+    background:rgba(4,4,15,.6);backdrop-filter:blur(28px);
+    border-bottom:1px solid var(--bd);transition:background .3s;}
+.logo{font-family:'Orbitron',sans-serif;font-size:21px;font-weight:700;letter-spacing:5px;
+      color:var(--c);text-shadow:0 0 24px rgba(0,255,234,.5);text-decoration:none;}
+.nl{display:flex;gap:32px;list-style:none;}
+.nl a{color:var(--t2);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:1.5px;
+      text-transform:uppercase;transition:color .25s;position:relative;}
+.nl a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;
+             background:var(--c);box-shadow:0 0 8px var(--c);transition:width .28s;}
+.nl a:hover{color:var(--c)}.nl a:hover::after{width:100%}
+.nbtn{padding:9px 26px;background:transparent;border:1px solid var(--c);color:var(--c);
+      font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:2px;
+      text-transform:uppercase;cursor:none;position:relative;overflow:hidden;transition:color .28s;}
+.nbtn::before{content:'';position:absolute;inset:0 auto 0 -100%;width:100%;background:var(--c);
+              transition:left .28s;z-index:-1;}
+.nbtn:hover{color:var(--bg)}.nbtn:hover::before{left:0}
+
+/* HERO */
+#hero{position:relative;width:100vw;height:100vh;overflow:hidden;}
+#hc{position:absolute;inset:0;width:100%;height:100%;}
+.hud{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+     justify-content:center;text-align:center;z-index:5;pointer-events:none;padding:0 24px;}
+.htag{font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:8px;color:var(--c);
+      text-transform:uppercase;margin-bottom:22px;opacity:0;animation:fup .9s ease .4s forwards;}
+.hh1{font-family:'Orbitron',sans-serif;font-size:clamp(40px,8vw,108px);font-weight:900;
+     line-height:.95;margin-bottom:22px;opacity:0;animation:fup .9s ease .7s forwards;}
+.hh1 em{display:block;font-style:normal;
+        background:linear-gradient(135deg,var(--c) 0%,var(--p) 100%);
+        -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hsub{font-size:16px;font-weight:300;color:var(--t2);max-width:460px;line-height:1.7;
+      margin:0 auto 38px;opacity:0;animation:fup .9s ease 1s forwards;}
+.hbtns{display:flex;gap:16px;pointer-events:all;opacity:0;animation:fup .9s ease 1.3s forwards;}
+.ba{padding:14px 38px;text-decoration:none;background:linear-gradient(135deg,var(--c),var(--p));
+    color:#fff;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;
+    letter-spacing:2.5px;text-transform:uppercase;cursor:none;
+    clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+    transition:box-shadow .3s,transform .3s;}
+.ba:hover{transform:translateY(-2px);box-shadow:0 0 32px rgba(0,255,234,.4);}
+.bb{padding:14px 38px;text-decoration:none;border:1px solid rgba(0,255,234,.35);color:var(--t);
+    font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;letter-spacing:2.5px;
+    text-transform:uppercase;cursor:none;display:flex;align-items:center;gap:10px;
+    clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+    transition:all .3s;}
+.bb:hover{border-color:var(--c);color:var(--c);}
+.hint3d{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);
+        display:flex;flex-direction:column;align-items:center;gap:8px;
+        opacity:0;animation:fi 1s ease 2s forwards;}
+.hint3d span{font-size:9px;letter-spacing:5px;color:var(--t2);text-transform:uppercase;}
+.sl{width:1px;height:52px;background:linear-gradient(to bottom,var(--c),transparent);animation:spy 2s ease infinite;}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);
+       background:rgba(7,7,28,.9);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);}
+.si{text-align:center;padding:30px 20px;border-right:1px solid var(--bd);}
+.si:last-child{border-right:none;}
+.sn{font-family:'Orbitron',sans-serif;font-size:38px;font-weight:700;color:var(--c);
+    display:block;text-shadow:0 0 20px rgba(0,255,234,.4);}
+.sl2{font-size:11px;letter-spacing:2.5px;color:var(--t2);text-transform:uppercase;margin-top:6px;}
+
+/* SECTION */
+.sec{position:relative;overflow:hidden;}
+.shd{text-align:center;margin-bottom:68px;}
+.stag{font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:7px;color:var(--c);
+      text-transform:uppercase;margin-bottom:12px;display:block;}
+.stitle{font-family:'Orbitron',sans-serif;font-size:clamp(26px,4vw,50px);font-weight:700;line-height:1.2;color:var(--t);}
+.stitle span{background:linear-gradient(135deg,var(--c),var(--p));-webkit-background-clip:text;
+             -webkit-text-fill-color:transparent;background-clip:text;}
+.gdots{position:absolute;inset:0;pointer-events:none;
+       background-image:linear-gradient(rgba(0,255,234,.022) 1px,transparent 1px),
+                        linear-gradient(90deg,rgba(0,255,234,.022) 1px,transparent 1px);
+       background-size:60px 60px;}
+
+/* PRODUCTS */
+#products{padding:110px 56px;background:var(--bg);}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1360px;margin:0 auto;}
+.pcard{background:var(--gl);border:1px solid var(--bd);backdrop-filter:blur(14px);
+       overflow:hidden;transition:transform .4s,border-color .4s,box-shadow .4s;position:relative;}
+.pcard::before{content:'';position:absolute;inset:0 0 auto;height:1px;
+               background:linear-gradient(90deg,transparent,var(--c),transparent);
+               opacity:0;transition:opacity .3s;}
+.pcard:hover::before{opacity:1}
+.pcard:hover{transform:translateY(-9px);border-color:rgba(0,255,234,.4);
+             box-shadow:0 28px 70px rgba(0,0,0,.6),0 0 36px rgba(0,255,234,.1);}
+.pview{height:340px;position:relative;overflow:hidden;
+       background:radial-gradient(ellipse at 50% 50%,rgba(147,51,234,.14) 0%,rgba(4,4,15,.9) 68%);}
+.pview canvas{display:block;width:100%!important;height:100%!important;}
+.pbadge{position:absolute;top:16px;right:16px;padding:4px 13px;font-size:9px;letter-spacing:2px;
+        color:var(--c);text-transform:uppercase;background:rgba(0,255,234,.08);
+        border:1px solid rgba(0,255,234,.35);}
+.drag-tip{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+          font-size:9px;letter-spacing:2px;color:rgba(0,255,234,.5);text-transform:uppercase;
+          pointer-events:none;transition:opacity .3s;}
+.pview:hover .drag-tip{opacity:0;}
+.pbody{padding:24px;}
+.pcat{font-size:9px;letter-spacing:3px;color:var(--p);text-transform:uppercase;margin-bottom:7px;}
+.pname{font-family:'Orbitron',sans-serif;font-size:16px;font-weight:600;color:var(--t);margin-bottom:9px;}
+.pdesc{font-size:12px;color:var(--t2);line-height:1.68;margin-bottom:18px;}
+.pfoot{display:flex;align-items:center;justify-content:space-between;}
+.pprice{font-family:'Orbitron',sans-serif;font-size:20px;font-weight:700;color:var(--c);}
+.pprice small{font-size:10px;color:var(--t2);font-family:'Space Grotesk',sans-serif;font-weight:400;}
+.bsm{padding:9px 18px;background:transparent;border:1px solid rgba(0,255,234,.28);color:var(--c);
+     font-family:'Space Grotesk',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;
+     cursor:none;transition:all .3s;}
+.bsm:hover{background:rgba(0,255,234,.1);border-color:var(--c);}
+
+/* ABOUT */
+#about{padding:110px 56px;background:var(--bg2);display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.atag{font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:7px;color:var(--c);
+      text-transform:uppercase;margin-bottom:16px;display:block;}
+.ah2{font-family:'Orbitron',sans-serif;font-size:clamp(24px,3.5vw,44px);font-weight:700;line-height:1.22;margin-bottom:20px;}
+.ah2 span{background:linear-gradient(135deg,var(--c),var(--p));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ap{font-size:14px;color:var(--t2);line-height:1.84;margin-bottom:16px;}
+.alist{list-style:none;margin:22px 0 30px;}
+.alist li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);
+          display:flex;align-items:center;gap:12px;color:var(--t2);font-size:13px;}
+.alist li::before{content:'▸';color:var(--c);font-size:10px;}
+#acanvas{width:100%;height:460px;display:block;border:1px solid var(--bd);}
+
+/* FEATURES */
+#features{padding:110px 56px;background:var(--bg);}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1360px;margin:0 auto;}
+.fcard{padding:34px 26px;background:var(--gl);border:1px solid var(--bd);backdrop-filter:blur(12px);
+       transition:transform .35s,border-color .35s;position:relative;overflow:hidden;}
+.fcard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+              background:linear-gradient(90deg,var(--c),var(--p));transform:scaleX(0);transition:transform .32s;}
+.fcard:hover::after{transform:scaleX(1)}
+.fcard:hover{transform:translateY(-5px);border-color:rgba(0,255,234,.32);}
+.ficon{width:52px;height:52px;border:1px solid rgba(0,255,234,.28);background:rgba(0,255,234,.05);
+       display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:20px;}
+.ftitle{font-family:'Orbitron',sans-serif;font-size:13px;font-weight:600;color:var(--t);margin-bottom:9px;}
+.ftext{font-size:12px;color:var(--t2);line-height:1.74;}
+
+/* MATERIALS */
+#materials{padding:110px 56px;background:var(--bg2);}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;max-width:1360px;margin:0 auto;}
+.mitem{height:290px;position:relative;overflow:hidden;cursor:none;}
+.mbg{position:absolute;inset:0;transition:transform .5s;}
+.mitem:hover .mbg{transform:scale(1.08);}
+.mov{position:absolute;inset:0;background:linear-gradient(to top,rgba(4,4,15,.95),transparent 55%);
+     display:flex;flex-direction:column;justify-content:flex-end;padding:26px;opacity:.7;transition:opacity .3s;}
+.mitem:hover .mov{opacity:1;}
+.mname{font-family:'Orbitron',sans-serif;font-size:16px;font-weight:600;color:#fff;margin-bottom:4px;}
+.msub{font-size:10px;color:rgba(255,255,255,.45);letter-spacing:1px;}
+.mc1 .mbg{background:linear-gradient(145deg,#0d0820,#1a0840,#2a0d60);}
+.mc2 .mbg{background:linear-gradient(145deg,#150a04,#321508,#4e2210);}
+.mc3 .mbg{background:linear-gradient(145deg,#101010,#1c1c1c,#141414);}
+.mc4 .mbg{background:linear-gradient(145deg,#040c18,#071830,#040e22);}
+.mc1 .mbg::after{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,transparent,transparent 16px,rgba(0,255,234,.04) 16px,rgba(0,255,234,.04) 32px);}
+.mc4 .mbg::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% -10%,rgba(0,255,234,.15),transparent 60%);}
+
+/* TESTIMONIALS */
+#testimonials{padding:110px 56px;background:var(--bg);}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1360px;margin:0 auto;}
+.tcard{padding:36px;background:var(--gl);border:1px solid var(--bd);backdrop-filter:blur(12px);
+       position:relative;transition:transform .35s,border-color .35s;}
+.tcard:hover{transform:translateY(-5px);border-color:rgba(0,255,234,.32);}
+.tcard::before{content:'"';position:absolute;top:16px;left:24px;font-size:72px;
+               color:rgba(0,255,234,.1);font-family:Georgia,serif;line-height:1;}
+.stars{display:flex;gap:3px;margin-bottom:12px;}
+.stars span{color:var(--g);font-size:12px;}
+.ttxt{font-size:13px;color:var(--t2);line-height:1.84;margin:16px 0 22px;}
+.tauth{display:flex;align-items:center;gap:12px;}
+.tav{width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,255,234,.3);
+     background:linear-gradient(135deg,var(--p),var(--c));display:flex;align-items:center;
+     justify-content:center;font-family:'Orbitron',sans-serif;font-size:14px;color:#fff;flex-shrink:0;}
+.taname{font-weight:600;color:var(--t);margin-bottom:3px;font-size:14px;}
+.tarole{font-size:10px;color:var(--t2);letter-spacing:1px;}
+
+/* CONTACT */
+#contact{padding:110px 56px;background:var(--bg2);}
+.cwrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;max-width:1160px;margin:0 auto;}
+.ch2{font-family:'Orbitron',sans-serif;font-size:clamp(24px,3vw,40px);font-weight:700;line-height:1.3;margin-bottom:16px;}
+.ch2 span{background:linear-gradient(135deg,var(--c),var(--p));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.cp{color:var(--t2);line-height:1.82;margin-bottom:34px;font-size:14px;}
+.citems{display:flex;flex-direction:column;gap:16px;}
+.ci{display:flex;align-items:center;gap:14px;color:var(--t2);font-size:13px;}
+.cicon{width:42px;height:42px;border:1px solid rgba(0,255,234,.28);background:rgba(0,255,234,.05);
+       display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.cilabel{font-weight:600;color:var(--t);margin-bottom:2px;}
+.form{display:flex;flex-direction:column;gap:16px;}
+.fg{display:flex;flex-direction:column;gap:6px;}
+.fl{font-size:9px;letter-spacing:2.5px;color:var(--t2);text-transform:uppercase;}
+.fi,.ft{padding:12px 16px;background:rgba(255,255,255,.03);border:1px solid var(--bd);color:var(--t);
+        font-family:'Space Grotesk',sans-serif;font-size:13px;outline:none;transition:border-color .28s,box-shadow .28s;}
+.fi:focus,.ft:focus{border-color:rgba(0,255,234,.5);box-shadow:0 0 14px rgba(0,255,234,.1);}
+.ft{height:120px;resize:none;}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.bfull{width:100%;padding:14px;background:linear-gradient(135deg,var(--c),var(--p));border:none;
+       color:#fff;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;
+       letter-spacing:2px;text-transform:uppercase;cursor:none;
+       clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+       transition:box-shadow .28s,transform .28s;}
+.bfull:hover{box-shadow:0 0 28px rgba(0,255,234,.35);transform:translateY(-1px);}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--bd);padding:72px 56px 32px;}
+.fgr{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:52px;margin-bottom:52px;}
+.flogo{display:block;font-family:'Orbitron',sans-serif;font-size:20px;font-weight:700;
+       letter-spacing:5px;color:var(--c);text-shadow:0 0 22px rgba(0,255,234,.5);
+       margin-bottom:16px;text-decoration:none;}
+.ftxt{font-size:12px;color:var(--t2);line-height:1.74;max-width:260px;}
+.fsoc{display:flex;gap:9px;margin-top:20px;}
+.sc{width:36px;height:36px;border:1px solid var(--bd);display:flex;align-items:center;
+    justify-content:center;color:var(--t2);text-decoration:none;font-size:12px;transition:all .28s;}
+.sc:hover{border-color:var(--c);color:var(--c);background:rgba(0,255,234,.08);}
+.fctitle{font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:3px;color:var(--t);text-transform:uppercase;margin-bottom:20px;}
+.flinks{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.flinks a{color:var(--t2);text-decoration:none;font-size:12px;transition:color .25s;}
+.flinks a:hover{color:var(--c);}
+.fbot{border-top:1px solid var(--bd);padding-top:26px;display:flex;justify-content:space-between;align-items:center;}
+.fcopy{font-size:11px;color:var(--t2);}
+.fcopy em{color:var(--c);font-style:normal;}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease;}
+.rv.in{opacity:1;transform:translateY(0);}
+
+/* KEYFRAMES */
+@keyframes fup{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fi{from{opacity:0;}to{opacity:1;}}
+@keyframes spy{0%,100%{opacity:1;transform:scaleY(1);}50%{opacity:.25;transform:scaleY(.4);}}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.pgrid{grid-template-columns:repeat(2,1fr);}.fgrid{grid-template-columns:repeat(2,1fr);}.tgrid{grid-template-columns:1fr 1fr;}.mgrid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:768px){nav{padding:14px 22px;}.nl,.nbtn{display:none;}#about{grid-template-columns:1fr;}#acanvas{height:320px;}.pgrid,.fgrid,.tgrid,.mgrid{grid-template-columns:1fr;}.cwrap{grid-template-columns:1fr;}.fgr{grid-template-columns:1fr 1fr;gap:28px;}.stats{grid-template-columns:repeat(2,1fr);}.fr2{grid-template-columns:1fr;}#products,#features,#about,#materials,#testimonials,#contact{padding:72px 22px;}}
+</style>
+</head>
+<body>
+
+<div id="cd"></div>
+<div id="cr"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="logo">NEXUS</a>
+  <ul class="nl">
+    <li><a href="#products">Collection</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#materials">Materials</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nbtn">Explore Now</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hc"></canvas>
+  <div class="hud">
+    <p class="htag">Next-Generation Furniture — Est. 2026</p>
+    <h1 class="hh1">LIVE<br><em>IN THE FUTURE</em></h1>
+    <p class="hsub">Where aerospace engineering meets interior artistry. Every piece is a statement.</p>
+    <div class="hbtns">
+      <a href="#products" class="ba">View Collection</a>
+      <a href="#about"    class="bb"><span>▶</span> Our Story</a>
+    </div>
+  </div>
+  <div class="hint3d"><span>Scroll to explore</span><div class="sl"></div></div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="si rv"><span class="sn" data-t="2847">0</span><p class="sl2">Pieces Crafted</p></div>
+  <div class="si rv"><span class="sn" data-t="96">0</span><p class="sl2">Countries Served</p></div>
+  <div class="si rv"><span class="sn" data-t="12">0</span><p class="sl2">Design Awards</p></div>
+  <div class="si rv"><span class="sn" data-t="99">0</span><p class="sl2">% Satisfaction</p></div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products" class="sec">
+  <div class="gdots"></div>
+  <div class="shd rv"><span class="stag">Our Collection</span><h2 class="stitle">Signature <span>Pieces</span></h2></div>
+  <div class="pgrid" id="pgrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="rv">
+    <span class="atag">Our Philosophy</span>
+    <h2 class="ah2">Designing Tomorrow's <span>Living</span> Today</h2>
+    <p class="ap">At NEXUS we believe furniture is not merely functional — it is a declaration of the world you aspire to inhabit. Founded by architects and material scientists, we push boundaries impossible elsewhere.</p>
+    <p class="ap">Every piece results from hundreds of hours of research, prototyping and refinement, combining master craftsmanship with advanced fabrication technologies unavailable in traditional manufacturing.</p>
+    <ul class="alist">
+      <li>Aerospace-grade aluminium & carbon-fibre frames</li>
+      <li>Smart climate-responsive upholstery technology</li>
+      <li>Configurable via holographic AR app</li>
+      <li>Lifetime structural warranty on every piece</li>
+      <li>100 % carbon-neutral manufacturing process</li>
+    </ul>
+    <a href="#contact" class="ba" style="display:inline-block;text-decoration:none;">Get In Touch</a>
+  </div>
+  <canvas id="acanvas"></canvas>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="sec">
+  <div class="gdots"></div>
+  <div class="shd rv"><span class="stag">Why Choose Us</span><h2 class="stitle">Beyond <span>Ordinary</span></h2></div>
+  <div class="fgrid">
+    <div class="fcard rv"><div class="ficon">⬡</div><h3 class="ftitle">Smart Materials</h3><p class="ftext">Nano-engineered surfaces that self-clean, regulate temperature and adapt to your environment automatically.</p></div>
+    <div class="fcard rv"><div class="ficon">◈</div><h3 class="ftitle">Modular Design</h3><p class="ftext">Every piece is built to evolve — reconfigure, expand and transform as your needs and taste change.</p></div>
+    <div class="fcard rv"><div class="ficon">⬢</div><h3 class="ftitle">AR Preview</h3><p class="ftext">Visualise any piece in your space with millimetre precision before purchase using our holographic AR app.</p></div>
+    <div class="fcard rv"><div class="ficon">◉</div><h3 class="ftitle">Lifetime Warranty</h3><p class="ftext">Full lifetime structural warranty with 24/7 concierge support. We stand behind everything we create.</p></div>
+    <div class="fcard rv"><div class="ficon">⬟</div><h3 class="ftitle">White Glove Delivery</h3><p class="ftext">Expert installation team handles everything from delivery to final placement and precision calibration.</p></div>
+    <div class="fcard rv"><div class="ficon">◎</div><h3 class="ftitle">Carbon Neutral</h3><p class="ftext">We plant 10 trees per piece sold and operate entirely on renewable energy across all facilities.</p></div>
+    <div class="fcard rv"><div class="ficon">⬠</div><h3 class="ftitle">Bespoke Service</h3><p class="ftext">Work directly with our design team to create unique pieces tailored to your exact vision and space.</p></div>
+    <div class="fcard rv"><div class="ficon">◇</div><h3 class="ftitle">Global Delivery</h3><p class="ftext">We ship to 96 countries with specialised packaging that protects every detail in transit.</p></div>
+  </div>
+</section>
+
+<!-- MATERIALS -->
+<section id="materials" class="sec">
+  <div class="shd rv"><span class="stag">Premium Materials</span><h2 class="stitle">Crafted from <span>Excellence</span></h2></div>
+  <div class="mgrid">
+    <div class="mitem mc1"><div class="mbg"></div><div class="mov"><p class="mname">Chrome Alloy</p><p class="msub">Aerospace-grade structural steel</p></div></div>
+    <div class="mitem mc2"><div class="mbg"></div><div class="mov"><p class="mname">Carbonised Oak</p><p class="msub">Sustainably sourced hardwood</p></div></div>
+    <div class="mitem mc3"><div class="mbg"></div><div class="mov"><p class="mname">Obsidian Marble</p><p class="msub">Precision-cut Italian stone</p></div></div>
+    <div class="mitem mc4"><div class="mbg"></div><div class="mov"><p class="mname">Smart Glass</p><p class="msub">Electrochromic opacity control</p></div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="sec">
+  <div class="gdots"></div>
+  <div class="shd rv"><span class="stag">Client Voices</span><h2 class="stitle">What They <span>Say</span></h2></div>
+  <div class="tgrid">
+    <div class="tcard rv">
+      <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="ttxt">The NeoChair Pro transformed my home office. The smart temperature regulation is not a gimmick — it genuinely kept me comfortable through a brutal summer. Nothing else comes close.</p>
+      <div class="tauth"><div class="tav">A</div><div><p class="taname">Alexandra Chen</p><p class="tarole">Creative Director, Tokyo</p></div></div>
+    </div>
+    <div class="tcard rv">
+      <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="ttxt">I've worked with many premium brands but NEXUS is in a different league entirely. The LevitaSofa is a sculptural masterpiece every single client asks about within seconds of arriving.</p>
+      <div class="tauth"><div class="tav">M</div><div><p class="taname">Marcus Webb</p><p class="tarole">Interior Architect, London</p></div></div>
+    </div>
+    <div class="tcard rv">
+      <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="ttxt">The AR configuration tool made buying completely anxiety-free. I could see exactly how the CloudBed looked in my bedroom before spending a cent. The white-glove installation was flawless.</p>
+      <div class="tauth"><div class="tav">S</div><div><p class="taname">Sofia Reyes</p><p class="tarole">Tech Entrepreneur, Dubai</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec">
+  <div class="gdots"></div>
+  <div class="cwrap">
+    <div class="rv">
+      <span class="stag">Get In Touch</span>
+      <h2 class="ch2">Begin Your <span>Journey</span></h2>
+      <p class="cp">Whether furnishing one room or an entire property, our spatial design consultants guide you through every step — from concept to installation.</p>
+      <div class="citems">
+        <div class="ci"><div class="cicon">◈</div><div><p class="cilabel">Design Studio</p><p>42 Quantum Blvd, Neo Tokyo JP-1020</p></div></div>
+        <div class="ci"><div class="cicon">◉</div><div><p class="cilabel">Direct Line</p><p>+1 (888) NEXUS-3D</p></div></div>
+        <div class="ci"><div class="cicon">⬡</div><div><p class="cilabel">Email</p><p>design@nexusliving.space</p></div></div>
+      </div>
+    </div>
+    <form class="form rv" onsubmit="return false;">
+      <div class="fr2">
+        <div class="fg"><label class="fl">First Name</label><input class="fi" type="text" placeholder="John"></div>
+        <div class="fg"><label class="fl">Last Name</label><input class="fi" type="text" placeholder="Doe"></div>
+      </div>
+      <div class="fg"><label class="fl">Email</label><input class="fi" type="email" placeholder="john@example.com"></div>
+      <div class="fg"><label class="fl">Project Type</label><input class="fi" type="text" placeholder="Residential / Commercial / Bespoke"></div>
+      <div class="fg"><label class="fl">Message</label><textarea class="ft" placeholder="Tell us about your vision…"></textarea></div>
+      <button type="submit" class="bfull">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fgr">
+    <div>
+      <a href="#hero" class="flogo">NEXUS</a>
+      <p class="ftxt">Redefining the relationship between people and their spaces. Furniture for a future worth living in.</p>
+      <div class="fsoc">
+        <a class="sc" href="#">𝕏</a><a class="sc" href="#">in</a><a class="sc" href="#">◈</a><a class="sc" href="#">▶</a>
+      </div>
+    </div>
+    <div><p class="fctitle">Collection</p><ul class="flinks"><li><a href="#">Seating</a></li><li><a href="#">Tables</a></li><li><a href="#">Storage</a></li><li><a href="#">Lighting</a></li><li><a href="#">Bespoke</a></li></ul></div>
+    <div><p class="fctitle">Company</p><ul class="flinks"><li><a href="#">About Us</a></li><li><a href="#">Sustainability</a></li><li><a href="#">Press</a></li><li><a href="#">Careers</a></li><li><a href="#">Partners</a></li></ul></div>
+    <div><p class="fctitle">Support</p><ul class="flinks"><li><a href="#">Care Guide</a></li><li><a href="#">Warranty</a></li><li><a href="#">Returns</a></li><li><a href="#">FAQ</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="fbot">
+    <p class="fcopy">© 2026 <em>NEXUS LIVING</em>. All rights reserved.</p>
+    <p class="fcopy">Privacy · Terms · Cookies</p>
+  </div>
+</footer>
+
+<!-- THREE.JS -->
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/jsm/controls/OrbitControls.js';
+
+/* ══════════════════════════════════════════
+   SHARED HELPERS
+══════════════════════════════════════════ */
+const M = (color,rough=.2,metal=.8,opts={})=>
+  new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal,...opts});
+
+function addMesh(scene,geo,mat,x=0,y=0,z=0,cast=true,recv=true){
+  const m=new THREE.Mesh(geo,mat);
+  m.position.set(x,y,z); m.castShadow=cast; m.receiveShadow=recv;
+  scene.add(m); return m;
+}
+
+/* ══════════════════════════════════════════
+   FURNITURE BUILDERS
+══════════════════════════════════════════ */
+function buildSofa(sc,color=0x1a1a3e,legColor=0x888888){
+  const G=new THREE.Group();
+  const fab=M(color,.95,0);
+  const cush=M(new THREE.Color(color).lerp(new THREE.Color(0x8888cc),.14),.9,0);
+  const chrome=M(legColor,.05,1);
+
+  const add=(geo,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;G.add(m);return m;};
+
+  add(new THREE.BoxGeometry(2.5,.32,1.08),fab,  0,0,0);            // base
+  add(new THREE.BoxGeometry(2.5,.88,.28),fab,   0,.6,-.38);        // backrest
+  add(new THREE.BoxGeometry(.26,.52,1.08),fab, -1.12,.26,0);       // left arm
+  add(new THREE.BoxGeometry(.26,.52,1.08),fab,  1.12,.26,0);       // right arm
+  add(new THREE.BoxGeometry(1.12,.2,.96),cush,  -.6,.26,.02);      // cushion L
+  add(new THREE.BoxGeometry(1.12,.2,.96),cush,   .6,.26,.02);      // cushion R
+  add(new THREE.BoxGeometry(1.18,.54,.2),cush, -.6,.46,-.24);      // back cushion L
+  add(new THREE.BoxGeometry(1.18,.54,.2),cush,  .6,.46,-.24);      // back cushion R
+
+  const legGeo=new THREE.CylinderGeometry(.038,.038,.28,12);
+  [[-1.05,-.28,.42],[1.05,-.28,.42],[-1.05,-.28,-.42],[1.05,-.28,-.42]].forEach(([x,y,z])=>{
+    add(legGeo,chrome,x,y,z);
+  });
+  sc.add(G); return G;
+}
+
+function buildChair(sc,color=0x2a1040,legColor=0x999999){
+  const G=new THREE.Group();
+  const fab=M(color,.92,0);
+  const chrome=M(legColor,.04,1);
+  const add=(geo,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;G.add(m);};
+
+  add(new THREE.BoxGeometry(1.1,.14,.98),fab,  0,0,0);             // seat
+  add(new THREE.BoxGeometry(.22,.18,.98),fab,  -.44,.17,0);        // front cush frame L
+  add(new THREE.BoxGeometry(.22,.18,.98),fab,   .44,.17,0);        // front cush frame R
+  add(new THREE.BoxGeometry(1.1,.18,.4),fab,   0,.17,.28);         // seat cushion
+  add(new THREE.BoxGeometry(1.1,1.1,.1),fab,   0,.65,-.44);        // back panel
+  add(new THREE.BoxGeometry(1.1,.48,.12),fab,  0,.42,-.38);        // back cushion lower
+  add(new THREE.BoxGeometry(1.1,.42,.12),fab,  0,.85,-.38);        // back cushion upper
+
+  const legG=new THREE.CylinderGeometry(.032,.032,.82,12);
+  [[-0.44,-.41,.41],[.44,-.41,.41],[-.44,-.41,-.41],[.44,-.41,-.41]].forEach(([x,y,z])=>{
+    add(legG,chrome,x,y,z);
+  });
+  // Crossbar
+  add(new THREE.CylinderGeometry(.018,.018,.86,8),chrome,0,-.41,0);
+  sc.add(G); return G;
+}
+
+function buildTable(sc,topColor=0x111122,legColor=0xaaaaaa){
+  const G=new THREE.Group();
+  const glass=new THREE.MeshPhysicalMaterial({color:topColor,metalness:.1,roughness:0,transparent:true,opacity:.55,transmission:.5,clearcoat:1});
+  const chrome=M(legColor,.04,1);
+  const add=(geo,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;G.add(m);};
+
+  add(new THREE.BoxGeometry(1.8,.055,.95),glass, 0,0,0);
+  const rim=M(legColor,.05,1);
+  add(new THREE.BoxGeometry(1.82,.03,.97),rim,   0,-.04,0);
+
+  const legG=new THREE.BoxGeometry(.05,.7,.05);
+  [[-0.82,-.38,.42],[.82,-.38,.42],[-.82,-.38,-.42],[.82,-.38,-.42]].forEach(([x,y,z])=>{
+    add(legG,chrome,x,y,z);
+  });
+  // Bottom cross
+  add(new THREE.BoxGeometry(1.58,.03,.05),chrome,0,-.72,0);
+  add(new THREE.BoxGeometry(.05,.03,.82),chrome,0,-.72,0);
+  sc.add(G); return G;
+}
+
+function buildLamp(sc,color=0xbbbbbb){
+  const G=new THREE.Group();
+  const chrome=M(color,.04,1);
+  const shade=M(0x1a0820,.7,.1);
+  const add=(geo,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;G.add(m);};
+
+  add(new THREE.CylinderGeometry(.32,.4,.08,24),chrome, 0,-1.28,0);  // base
+  add(new THREE.CylinderGeometry(.025,.025,2.2,12),chrome, 0,-.16,0); // pole
+  add(new THREE.ConeGeometry(.55,.52,24,1,true),shade, 0,.74,0);      // shade outer
+  add(new THREE.CylinderGeometry(.06,.06,.04,12),new THREE.MeshStandardMaterial({color:0xffffdd,emissive:0xffffaa,emissiveIntensity:2}), 0,.54,0); // bulb glow
+  sc.add(G); return G;
+}
+
+function buildShelf(sc,color=0x0d0d1f,metalColor=0x888888){
+  const G=new THREE.Group();
+  const wood=M(color,.85,.05);
+  const metal=M(metalColor,.1,.9);
+  const add=(geo,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;G.add(m);};
+
+  [-.95,.95].forEach(x=>add(new THREE.BoxGeometry(.06,3.2,.75),metal,x,0,0));
+  [-1.4,-.5,.4,1.3].forEach(y=>add(new THREE.BoxGeometry(1.84,.055,.72),wood,0,y,0));
+  // Back panel
+  add(new THREE.BoxGeometry(1.84,3.2,.02),new THREE.MeshStandardMaterial({color:0x080818,roughness:.9,metalness:0}),0,0,-.37);
+  sc.add(G); return G;
+}
+
+function buildBed(sc,color=0x14143a,frameColor=0x777788){
+  const G=new THREE.Group();
+  const fab=M(color,.9,0);
+  const frame=M(frameColor,.1,.9);
+  const mattress=M(0xeeeeff,.95,0);
+  const add=(geo,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;G.add(m);};
+
+  add(new THREE.BoxGeometry(2.5,.26,1.9),frame, 0,-.2,0);          // base
+  add(new THREE.BoxGeometry(2.5,1.2,.1),fab,    0,.42,-.96);       // headboard
+  add(new THREE.BoxGeometry(2.3,.28,1.76),mattress, 0,.2,0);       // mattress
+  add(new THREE.BoxGeometry(.9,.14,1.7),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.95}), -.7,.36,0);   // pillow area L
+  add(new THREE.BoxGeometry(.9,.14,1.7),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.95}),  .7,.36,0);   // pillow area R
+
+  const legG=new THREE.CylinderGeometry(.045,.045,.3,10);
+  [[-1.16,-.45,.86],[1.16,-.45,.86],[-.1.16,-.45,-.86],[1.16,-.45,-.86]].forEach(p=>{
+    if(p) add(legG,frame,...p);
+  });
+  [[-1.15,-.45,.85],[1.15,-.45,.85],[-1.15,-.45,-.85],[1.15,-.45,-.85]].forEach(([x,y,z])=>add(legG,frame,x,y,z));
+  sc.add(G); return G;
+}
+
+/* ══════════════════════════════════════════
+   HERO  — Full 3D showroom scene
+══════════════════════════════════════════ */
+const hCanvas = document.getElementById('hc');
+const hSc = new THREE.Scene();
+hSc.fog = new THREE.FogExp2(0x04040f, .038);
+
+const hCam = new THREE.PerspectiveCamera(62, innerWidth/innerHeight, .1, 80);
+hCam.position.set(0, 1.8, 7);
+
+const hR = new THREE.WebGLRenderer({canvas:hCanvas,antialias:true,alpha:false});
+hR.setSize(innerWidth,innerHeight);
+hR.setPixelRatio(Math.min(devicePixelRatio,2));
+hR.shadowMap.enabled = true;
+hR.shadowMap.type = THREE.PCFSoftShadowMap;
+hR.toneMapping = THREE.ACESFilmicToneMapping;
+hR.toneMappingExposure = 1.1;
+hR.outputEncoding = THREE.sRGBEncoding;
+hR.setClearColor(0x04040f,1);
+
+// Floor
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(28,28),
+  new THREE.MeshStandardMaterial({color:0x080818,roughness:.28,metalness:.55})
+);
+floor.rotation.x=-Math.PI/2; floor.position.y=-1.62; floor.receiveShadow=true;
+hSc.add(floor);
+
+// Back wall
+const wall = new THREE.Mesh(
+  new THREE.PlaneGeometry(28,10),
+  new THREE.MeshStandardMaterial({color:0x060614,roughness:.9,metalness:.05})
+);
+wall.position.set(0,3,-8); hSc.add(wall);
+
+// Grid on floor
+const hGrid = new THREE.GridHelper(28,28,0x00ffea,0x00ffea);
+hGrid.position.y=-1.61; hGrid.material.transparent=true; hGrid.material.opacity=.06;
+hSc.add(hGrid);
+
+// ── Furniture scene ──
+const sofa = buildSofa(hSc, 0x12122e, 0x888899);
+sofa.position.set(0,-.62,-1); sofa.rotation.y=0;
+
+const table = buildTable(hSc, 0x080820, 0xaaaacc);
+table.position.set(0,-1.0,1.2);
+
+const lamp = buildLamp(hSc, 0xaaaacc);
+lamp.position.set(2.4,-.3,-1.5);
+
+// Floating accent spheres (decorative)
+[[-3.5,1.2,-3],[3.2,.8,-2.5],[0,2.2,-5],[-2,1.8,-4],[2.5,2.4,-6]].forEach(([x,y,z],i)=>{
+  const s=new THREE.Mesh(
+    new THREE.SphereGeometry(.06+i*.02,16,16),
+    new THREE.MeshBasicMaterial({color:i%2===0?0x00ffea:0x9333ea,transparent:true,opacity:.8})
+  );
+  s.position.set(x,y,z); hSc.add(s);
+});
+
+// Particles
+const pN=2800, pP=new Float32Array(pN*3);
+for(let i=0;i<pN;i++){pP[i*3]=(Math.random()-.5)*32;pP[i*3+1]=(Math.random()-.5)*18;pP[i*3+2]=(Math.random()-.5)*20;}
+const pGeo=new THREE.BufferGeometry(); pGeo.setAttribute('position',new THREE.BufferAttribute(pP,3));
+hSc.add(new THREE.Points(pGeo,new THREE.PointsMaterial({color:0x00ffea,size:.032,transparent:true,opacity:.38,sizeAttenuation:true})));
+
+// ── Lighting ──
+hSc.add(new THREE.AmbientLight(0x0a0a20,.6));
+
+const key=new THREE.SpotLight(0xffffff,2.8,20,.35,.4);
+key.position.set(-2,6,2); key.castShadow=true;
+key.shadow.mapSize.set(2048,2048); key.shadow.bias=-.001;
+key.target.position.set(0,-1.5,0); hSc.add(key); hSc.add(key.target);
+
+const fill=new THREE.PointLight(0x4444ff,1.2,14); fill.position.set(4,2,4); hSc.add(fill);
+const rim=new THREE.PointLight(0x00ffea,.9,10); rim.position.set(-4,3,-3); hSc.add(rim);
+const accent=new THREE.PointLight(0x9333ea,1.5,8); accent.position.set(2,4,-2); hSc.add(accent);
+
+// Lamp light
+const lampPt=new THREE.PointLight(0xffeedd,1.4,4); lampPt.position.set(2.4,.6,-1.5); hSc.add(lampPt);
+
+// Glow cursor sphere
+const glowM=new THREE.MeshBasicMaterial({color:0x00ffea,transparent:true,opacity:.85});
+const glowDot=new THREE.Mesh(new THREE.SphereGeometry(.12,16,16),glowM);
+const glowRing=new THREE.Mesh(new THREE.SphereGeometry(.5,16,16),new THREE.MeshBasicMaterial({color:0x00ffea,transparent:true,opacity:.04}));
+hSc.add(glowDot); hSc.add(glowRing);
+
+// Mouse parallax
+const mouse={tx:0,ty:0,cx:0,cy:0};
+document.addEventListener('mousemove',e=>{
+  mouse.tx=(e.clientX/innerWidth-.5)*2;
+  mouse.ty=-(e.clientY/innerHeight-.5)*2;
+});
+
+let hT=0, camAngle=0;
+function renderHero(){
+  requestAnimationFrame(renderHero);
+  hT+=.007;
+  mouse.cx+=(mouse.tx-mouse.cx)*.045;
+  mouse.cy+=(mouse.ty-mouse.cy)*.045;
+
+  // Camera slowly orbits + mouse tilt
+  camAngle+=.0012;
+  hCam.position.x = Math.sin(camAngle)*1.5 + mouse.cx*.8;
+  hCam.position.y = 1.8 + mouse.cy*.4 + Math.sin(hT*.4)*.15;
+  hCam.position.z = Math.cos(camAngle)*1.5 + 6;
+  hCam.lookAt(0,.2,-.5);
+
+  // Cursor 3D glow
+  const v=new THREE.Vector3(mouse.tx,mouse.ty,.5).unproject(hCam);
+  const d=v.sub(hCam.position).normalize();
+  const t=-hCam.position.z/d.z;
+  const p=hCam.position.clone().add(d.multiplyScalar(t));
+  glowDot.position.lerp(p,.1);
+  glowRing.position.lerp(p,.1);
+  glowRing.scale.setScalar(1+Math.sin(hT*3)*.25);
+  glowM.opacity=.7+Math.sin(hT*4)*.2;
+
+  // Soft sofa float
+  sofa.position.y = -.62+Math.sin(hT*.5)*.025;
+  lampPt.intensity=1.2+Math.sin(hT*1.8)*.3;
+
+  hR.render(hSc,hCam);
+}
+renderHero();
+
+/* ══════════════════════════════════════════
+   ABOUT  — Orbital scene
+══════════════════════════════════════════ */
+const aC=document.getElementById('acanvas');
+function initAbout(){
+  const W=aC.clientWidth||600, H=aC.clientHeight||460;
+  const aS=new THREE.Scene();
+  const aCam2=new THREE.PerspectiveCamera(60,W/H,.1,60);
+  aCam2.position.set(0,0,4.5);
+  const aR=new THREE.WebGLRenderer({canvas:aC,antialias:true,alpha:true});
+  aR.setSize(W,H); aR.setPixelRatio(Math.min(devicePixelRatio,2));
+  aR.setClearColor(0,0);
+  aR.toneMapping=THREE.ACESFilmicToneMapping;
+  aR.toneMappingExposure=1.2;
+
+  const oG=new THREE.Group(); aS.add(oG);
+  // Rings
+  for(let i=0;i<7;i++){
+    const r=new THREE.Mesh(
+      new THREE.TorusGeometry(1.7-i*.15,.016,8,96),
+      new THREE.MeshBasicMaterial({color:i%2===0?0x00ffea:0x9333ea,transparent:true,opacity:.62-i*.07})
+    );
+    r.rotation.x=(Math.PI/7)*i; oG.add(r);
+  }
+  // Core
+  const ico=new THREE.Mesh(
+    new THREE.IcosahedronGeometry(.55,2),
+    new THREE.MeshStandardMaterial({color:0x9333ea,metalness:.95,roughness:.05,emissive:0x220044,emissiveIntensity:.4})
+  );
+  oG.add(ico);
+
+  // Orbiting nodes
+  const nodes=[];
+  for(let i=0;i<12;i++){
+    const a=(i/12)*Math.PI*2;
+    const n=new THREE.Mesh(new THREE.SphereGeometry(.055,8,8),new THREE.MeshBasicMaterial({color:0x00ffea}));
+    aS.add(n); nodes.push({n,a,r:1.6+(i%4)*.22,sp:.25+i*.04});
+  }
+  aS.add(new THREE.AmbientLight(0xffffff,.5));
+  const aL=new THREE.PointLight(0x00ffea,3,10); aL.position.set(2,2,2); aS.add(aL);
+  const aL2=new THREE.PointLight(0x9333ea,2,10); aL2.position.set(-2,-2,2); aS.add(aL2);
+
+  let aT=0;
+  function loopAbout(){
+    requestAnimationFrame(loopAbout); aT+=.01;
+    oG.rotation.y=aT*.28; oG.rotation.x=Math.sin(aT*.18)*.3;
+    ico.rotation.x=aT*.5; ico.rotation.y=aT*.7;
+    nodes.forEach(o=>{ o.a+=o.sp*.01; o.n.position.set(Math.cos(o.a)*o.r,Math.sin(o.a)*o.r,Math.sin(o.a*2)*.6); });
+    aR.render(aS,aCam2);
+  }
+  loopAbout();
+}
+requestAnimationFrame(()=>requestAnimationFrame(initAbout));
+
+/* ══════════════════════════════════════════
+   PRODUCT CANVASES  — with OrbitControls
+══════════════════════════════════════════ */
+const PRODUCTS=[
+  {name:'NeoChair Pro',cat:'Seating',price:'$2,499',badge:'Best Seller',type:'chair',
+   color:0x1a0a38,desc:'AI-adaptive lumbar support with biometric monitoring. Aerospace titanium frame.'},
+  {name:'LevitaSofa XL',cat:'Seating',price:'$5,999',badge:'New',type:'sofa',
+   color:0x0a0a2e,desc:'Magnetic levitation base with climate control and smart fabric technology.'},
+  {name:'HoloCoffee Table',cat:'Tables',price:'$1,899',badge:'Trending',type:'table',
+   color:0x080820,desc:'Smart glass top with embedded wireless charging and ambient LED grid.'},
+  {name:'ArcFloor Lamp',cat:'Lighting',price:'$899',badge:'Award Winner',type:'lamp',
+   color:0x1a1a1a,desc:'OLED arc lamp with circadian programming and gesture control interface.'},
+  {name:'CloudBed Platform',cat:'Sleeping',price:'$4,299',badge:'Premium',type:'bed',
+   color:0x10103a,desc:'Zero-gravity platform with active temperature zones and sleep tracking.'},
+  {name:'GridShelf System',cat:'Storage',price:'$1,299',badge:'Modular',type:'shelf',
+   color:0x0a0a22,desc:'Infinite magnetic wall system with programmable ambient lighting.'},
+];
+
+const ACCENTCOLORS=[0x00ffea,0x9333ea,0x00ffea,0xf59e0b,0x9333ea,0x00ffea];
+const pgrid=document.getElementById('pgrid');
+
+PRODUCTS.forEach((p,i)=>{
+  const card=document.createElement('div');
+  card.className='pcard rv';
+  card.innerHTML=`
+    <div class="pview">
+      <canvas id="pc${i}" style="width:100%;height:100%;display:block;"></canvas>
+      <div class="pbadge">${p.badge}</div>
+      <p class="drag-tip">↻ DRAG TO ROTATE</p>
+    </div>
+    <div class="pbody">
+      <p class="pcat">${p.cat}</p>
+      <h3 class="pname">${p.name}</h3>
+      <p class="pdesc">${p.desc}</p>
+      <div class="pfoot">
+        <div class="pprice">${p.price} <small>/ piece</small></div>
+        <button class="bsm">Configure</button>
+      </div>
+    </div>`;
+  pgrid.appendChild(card);
+});
+
+setTimeout(()=>{
+  PRODUCTS.forEach((p,i)=>{
+    const cv=document.getElementById(`pc${i}`);
+    if(!cv) return;
+    const W=cv.parentElement.clientWidth||400;
+    const H=cv.parentElement.clientHeight||340;
+    cv.width=W; cv.height=H;
+
+    const sc=new THREE.Scene();
+    sc.background=null;
+    const cam=new THREE.PerspectiveCamera(44,W/H,.1,40);
+    cam.position.set(0,.5,4);
+
+    const rd=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+    rd.setSize(W,H); rd.setPixelRatio(Math.min(devicePixelRatio,2));
+    rd.setClearColor(0,0);
+    rd.shadowMap.enabled=true; rd.shadowMap.type=THREE.PCFSoftShadowMap;
+    rd.toneMapping=THREE.ACESFilmicToneMapping; rd.toneMappingExposure=1.1;
+    rd.outputEncoding=THREE.sRGBEncoding;
+
+    // Platform
+    const pFloor=new THREE.Mesh(
+      new THREE.CylinderGeometry(2.2,2.2,.04,64),
+      new THREE.MeshStandardMaterial({color:0x0a0a18,roughness:.2,metalness:.7})
+    );
+    pFloor.position.y=-1.62; pFloor.receiveShadow=true; sc.add(pFloor);
+
+    // Build mesh
+    let mesh;
+    const ac=ACCENTCOLORS[i];
+    const lc=0xaaaacc;
+    if(p.type==='chair')      mesh=buildChair(sc,p.color,lc);
+    else if(p.type==='sofa')  mesh=buildSofa(sc,p.color,lc);
+    else if(p.type==='table') mesh=buildTable(sc,p.color,lc);
+    else if(p.type==='lamp')  mesh=buildLamp(sc,lc);
+    else if(p.type==='shelf') mesh=buildShelf(sc,p.color,lc);
+    else                      mesh=buildBed(sc,p.color,lc);
+
+    // Center the mesh on the platform
+    const box=new THREE.Box3().setFromObject(mesh);
+    const ctr=box.getCenter(new THREE.Vector3());
+    const sz=box.getSize(new THREE.Vector3());
+    mesh.position.y = -ctr.y + sz.y/2 - 1.62;
+
+    // Lighting — 3-point studio
+    sc.add(new THREE.AmbientLight(0xffffff,.35));
+    const kL=new THREE.SpotLight(0xffffff,2.6,18,.38,.5);
+    kL.position.set(-2,5,3); kL.castShadow=true; kL.shadow.mapSize.set(1024,1024);
+    kL.target.position.copy(new THREE.Vector3(0,0,0)); sc.add(kL); sc.add(kL.target);
+    const fL=new THREE.PointLight(ac,1.8,10); fL.position.set(3,2,2); sc.add(fL);
+    const rL=new THREE.PointLight(0x0044ff,.8,8); rL.position.set(-3,3,-2); sc.add(rL);
+
+    // Edge glow ring
+    const eR=new THREE.Mesh(new THREE.TorusGeometry(2.18,.015,8,96),new THREE.MeshBasicMaterial({color:ac,transparent:true,opacity:.4}));
+    eR.rotation.x=-Math.PI/2; eR.position.y=-1.59; sc.add(eR);
+
+    // OrbitControls
+    const oc=new OrbitControls(cam,cv);
+    oc.enableDamping=true; oc.dampingFactor=.08;
+    oc.enableZoom=false; oc.enablePan=false;
+    oc.autoRotate=true; oc.autoRotateSpeed=1.2;
+    oc.minPolarAngle=Math.PI*.2; oc.maxPolarAngle=Math.PI*.65;
+
+    cv.parentElement.addEventListener('mouseenter',()=>{ oc.autoRotate=false; });
+    cv.parentElement.addEventListener('mouseleave',()=>{ oc.autoRotate=true; });
+
+    let t2=0;
+    function lp(){
+      requestAnimationFrame(lp); t2+=.014;
+      oc.update();
+      eR.material.opacity=.3+Math.sin(t2*2)*.15;
+      fL.intensity=1.6+Math.sin(t2*1.8)*.3;
+      rd.render(sc,cam);
+    }
+    lp();
+  });
+},120);
+
+/* RESIZE */
+window.addEventListener('resize',()=>{
+  hCam.aspect=innerWidth/innerHeight;
+  hCam.updateProjectionMatrix();
+  hR.setSize(innerWidth,innerHeight);
+});
+
+</script>
+
+<!-- UI SCRIPT -->
+<script>
+// CURSOR
+const cd=document.getElementById('cd'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function tc(){
+  rx+=(mx-rx)*.13; ry+=(my-ry)*.13;
+  cd.style.left=mx+'px'; cd.style.top=my+'px';
+  cr.style.left=rx+'px'; cr.style.top=ry+'px';
+  requestAnimationFrame(tc);
+})();
+document.querySelectorAll('a,button,.pcard,.fcard,.tcard,.mitem').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cd.style.transform='translate(-50%,-50%) scale(2.2)';cr.style.width='62px';cr.style.height='62px';cr.style.borderColor='rgba(0,255,234,.9)';});
+  el.addEventListener('mouseleave',()=>{cd.style.transform='translate(-50%,-50%) scale(1)';cr.style.width='38px';cr.style.height='38px';cr.style.borderColor='rgba(0,255,234,.5)';});
+});
+
+// SCROLL REVEAL
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+
+// COUNTERS
+document.querySelectorAll('.sn').forEach(el=>{
+  const ob=new IntersectionObserver(es=>{
+    if(es[0].isIntersecting){ob.disconnect();
+      const t=+el.dataset.t,s=performance.now();
+      (function f(n){el.textContent=Math.floor(Math.min((n-s)/1800,1)*t).toLocaleString();if((n-s)<1800)requestAnimationFrame(f);})(s);
+    }},{threshold:.6});
+  ob.observe(el);
+});
+
+// NAV
+window.addEventListener('scroll',()=>{
+  const n=document.getElementById('nav');
+  n.style.background=scrollY>40?'rgba(4,4,15,.97)':'rgba(4,4,15,.6)';
+});
+
+// ANCHORS
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=document.querySelector(a.getAttribute('href'));
+  if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+}));
+
+// FORM
+document.querySelector('.bfull').addEventListener('click',function(){
+  this.textContent='Message Sent ✓';
+  this.style.background='linear-gradient(135deg,#10b981,#059669)';
+  setTimeout(()=>{this.textContent='Send Message';this.style.background='';},3000);
+});
+</script>
+</body>
+</html>
